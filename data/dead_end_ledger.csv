@@ -1,0 +1,82 @@
+target,parameter,live_record,method,outcome
+Thomson s=1 on S^2,"N=10..400, 400..500 step 10 (CCD), N=722,743,745,777,912,1382,2502",CCD tables; arXiv:2612.09066; arXiv:2611.17776,Literature survey only,"NOT ATTEMPTED: crowded by 2026 large-scale GPU optimization campaigns; no search was run, so no null is claimed"
+Riesz s-energy on S^3,all N,no maintained table located,Literature survey only,NOT ATTEMPTED: no live comparator found
+spherical t-designs on S^2,t=11..100,Womersley SF/SS; Graf; 2026 GitHub S^2 design repositories; PR44 (41 reductions),Literature survey only,NOT ATTEMPTED: crowded in December 2026
+even strengths on S^3,"t=12,14,16,18,20","Womersley 275, 597 (t=12,16), 1106 (t=20); inherited odd designs 336 (t=14), 720 (t=18)",antipodal search only,"NO IMPROVEMENT: odd-strength sizes 288, 600, 1152 do not beat even-strength records"
+spherical t-design on S^3,t=13,"308 (Womersley 2017; Graf 2013/2016; Elzenaar-Waldron 2025; PR44)",orbit search sweep b: cap1500 C12 D10,no design found with N<288
+spherical t-design on S^3,t=13,"308 (Womersley 2017; Graf 2013/2016; Elzenaar-Waldron 2025; PR44)",orbit search sweep d: cap600 C12 D8,found N=288 with D4 x C12 / Z2 (target was N<308)
+spherical t-design on S^3,t=13,"308 (Womersley 2017; Graf 2013/2016; Elzenaar-Waldron 2025; PR44)",orbit search sweep e: cap500 C14 D10,no design found with N<288
+spherical t-design on S^3,t=13,"308 (Womersley 2017; Graf 2013/2016; Elzenaar-Waldron 2025; PR44)",orbit search sweep h: cap160 C14 D8,found N=288 with D4 x C12 / Z2 (target was N<308)
+spherical t-design on S^3,t=13,"308 (Womersley 2017; Graf 2013/2016; Elzenaar-Waldron 2025; PR44)",orbit search sweep log1: cap800 C12 D8,found N=288 with D4 x C12 / Z2 (target was N<308)
+spherical t-design on S^3,t=15,"336 (Graf 2013/2016, strength 15)",orbit search sweep log1: cap800 C12 D8,no design found with N<336
+spherical t-design on S^3,t=17,"600 (PR44, strength 17; pre-PR44 Graf 624)",orbit search sweep b: cap1500 C12 D10,no design found with N<600
+spherical t-design on S^3,t=17,"600 (PR44, strength 17; pre-PR44 Graf 624)",orbit search sweep d: cap600 C12 D8,no design found with N<600
+spherical t-design on S^3,t=17,"600 (PR44, strength 17; pre-PR44 Graf 624)",orbit search sweep e: cap500 C14 D10,no design found with N<600
+spherical t-design on S^3,t=17,"600 (PR44, strength 17; pre-PR44 Graf 624)",orbit search sweep log1: cap800 C12 D8,found N=600 with T x C5 (target was N<624; ties PR44)
+spherical t-design on S^3,t=19,"720 (Graf 2013/2016, strength 19)",orbit search sweep e: cap500 C14 D10,no design found with N<720
+spherical t-design on S^3,t=19,"720 (Graf 2013/2016, strength 19)",orbit search sweep log1: cap800 C12 D8,no design found with N<720
+spherical t-design on S^3,t=19,"720 (Graf 2013/2016, strength 19)",orbit search sweep m: cap500 C24 D16 second factor cyclic,no design found with N<720
+spherical t-design on S^3,t=21,"1176 (PR44, strength 21; pre-PR44 Womersley 1184)",orbit search sweep b: cap1500 C12 D10,no design found with N<1152
+spherical t-design on S^3,t=21,"1176 (PR44, strength 21; pre-PR44 Womersley 1184)",orbit search sweep e: cap500 C14 D10,no design found with N<1152
+spherical t-design on S^3,t=21,"1176 (PR44, strength 21; pre-PR44 Womersley 1184)",orbit search sweep log1: cap800 C12 D8,found N=1152 with D4 x C12 / Z2 (target was N<1184)
+spherical t-design on S^3,t=21,"1176 (PR44, strength 21; pre-PR44 Womersley 1184)",orbit search sweep m: cap500 C24 D16 second factor cyclic,no design found with N<1152
+spherical t-design on S^3,t=23,"1344 (Graf 2013/2016, strength 23)",orbit search sweep f: cap600 C16 D12,no design found with N<1344
+spherical t-design on S^3,t=23,"1344 (Graf 2013/2016, strength 23)",orbit search sweep log1: cap800 C12 D8,no design found with N<1344
+spherical t-design on S^3,t=23,"1344 (Graf 2013/2016, strength 23)",orbit search sweep m: cap500 C24 D16 second factor cyclic,no design found with N<1344
+spherical t-design on S^3,t=25,"1932 (PR44, strength 25; pre-PR44 Womersley 1954)",orbit search sweep b: cap1500 C12 D10,no design found with N<1904
+spherical t-design on S^3,t=25,"1932 (PR44, strength 25; pre-PR44 Womersley 1954)",orbit search sweep f: cap600 C16 D12,no design found with N<1904
+spherical t-design on S^3,t=25,"1932 (PR44, strength 25; pre-PR44 Womersley 1954)",orbit search sweep log1: cap800 C12 D8,found N=1904 with D7 x C8 / Z2 (target was N<1954)
+spherical t-design on S^3,t=25,"1932 (PR44, strength 25; pre-PR44 Womersley 1954)",orbit search sweep m: cap500 C24 D16 second factor cyclic,no design found with N<1904
+spherical t-design on S^3,t=27,"2310 (PR44, strength 27; pre-PR44 Graf 2352)",orbit search sweep c: cap1500 C12 D10,no design found with N<2240
+spherical t-design on S^3,t=27,"2310 (PR44, strength 27; pre-PR44 Graf 2352)",orbit search sweep f: cap600 C16 D12,no design found with N<2240
+spherical t-design on S^3,t=27,"2310 (PR44, strength 27; pre-PR44 Graf 2352)",orbit search sweep log1: cap800 C12 D8,"found N=2240 with certified group D7 x C5 (same-size tie also seen at D5 x C7; D7 x C5 selected and certified for separation; target was N<2352)"
+spherical t-design on S^3,t=27,"2310 (PR44, strength 27; pre-PR44 Graf 2352)",orbit search sweep m: cap500 C24 D16 second factor cyclic,no design found with N<2240
+spherical t-design on S^3,t=29,"2520 (Graf 2013/2016, strength 29)",orbit search sweep c: cap1500 C12 D10,no design found with N<2520
+spherical t-design on S^3,t=29,"2520 (Graf 2013/2016, strength 29)",orbit search sweep f: cap600 C16 D12,no design found with N<2520
+spherical t-design on S^3,t=29,"2520 (Graf 2013/2016, strength 29)",orbit search sweep r: cap800 C22 D14 second factor cyclic,no design found with N<2520
+spherical t-design on S^3,t=31,"3456 (PR44, strength 31; pre-PR44 Graf 3552)",orbit search sweep c: cap1500 C12 D10,found N=3360 with D8 x C5 (target was N<3456)
+spherical t-design on S^3,t=31,"3456 (PR44, strength 31; pre-PR44 Graf 3552)",orbit search sweep g: cap700 C16 D12,no design found with N<3360
+spherical t-design on S^3,t=31,"3456 (PR44, strength 31; pre-PR44 Graf 3552)",orbit search sweep r: cap800 C22 D14 second factor cyclic,no design found with N<3360
+spherical t-design on S^3,t=33,"4416 (PR44 N1*, strength 33; pre-PR44 Graf 5040 at t=35)",orbit search sweep g: cap700 C16 D12,found N=4320 with D6 x C9 (target was N<4416)
+spherical t-design on S^3,t=33,"4416 (PR44 N1*, strength 33; pre-PR44 Graf 5040 at t=35)",orbit search sweep r: cap800 C22 D14 second factor cyclic,found N=4248 with D2 x C9 (target was N<4320)
+spherical t-design on S^3,t=35,"4968 (PR44, strength 35; pre-PR44 Graf 5040)",orbit search sweep c: cap1500 C12 D10,found N=4752 with D9 x C12 / Z2 (target was N<4968)
+spherical t-design on S^3,t=35,"4968 (PR44, strength 35; pre-PR44 Graf 5040)",orbit search sweep g: cap700 C16 D12,no design found with N<4752
+spherical t-design on S^3,t=35,"4968 (PR44, strength 35; pre-PR44 Graf 5040)",orbit search sweep r: cap800 C22 D14 second factor cyclic,no design found with N<4752
+spherical t-design on S^3,t=37,"6000 (PR44 N1*, strength 37; pre-PR44 Graf 6600 at t=39)",orbit search sweep c: cap1500 C12 D10,found N=5920 with D10 x C4 / Z2 (target was N<6000)
+spherical t-design on S^3,t=37,"6000 (PR44 N1*, strength 37; pre-PR44 Graf 6600 at t=39)",orbit search sweep g: cap700 C16 D12,no design found with N<5920
+spherical t-design on S^3,t=37,"6000 (PR44 N1*, strength 37; pre-PR44 Graf 6600 at t=39)",orbit search sweep q: cap1500 C24 D16 second factor cyclic,found N=5880 with D7 x C20 / Z2 (target was N<5920)
+spherical t-design on S^3,t=37,"6000 (PR44 N1*, strength 37; pre-PR44 Graf 6600 at t=39)",orbit search sweep r: cap800 C22 D14 second factor cyclic,no design found with N<5880
+spherical t-design on S^3,t=39,"6600 (Graf 2013/2016, strength 39)",orbit search sweep k: cap1500 C24 D16 second factor cyclic,no design found with N<6600
+spherical t-design on S^3,t=39,"6600 (Graf 2013/2016, strength 39)",orbit search sweep q: cap1500 C24 D16 second factor cyclic,no design found with N<6600
+spherical t-design on S^3,t=39,"6600 (Graf 2013/2016, strength 39)",orbit search sweep s: cap1000 C26 D16 second factor cyclic,no design found with N<6600
+spherical t-design on S^3,t=41,"7920 (PR44 N1*, strength 41; pre-PR44 Graf 11760 at t=47)",orbit search sweep k: cap1500 C24 D16 second factor cyclic,found N=7854 with D7 x C22 / Z2 (target was N<7920)
+spherical t-design on S^3,t=41,"7920 (PR44 N1*, strength 41; pre-PR44 Graf 11760 at t=47)",orbit search sweep q: cap1500 C24 D16 second factor cyclic,found N=7840 with D7 x C20 / Z2 (target was N<7854)
+spherical t-design on S^3,t=41,"7920 (PR44 N1*, strength 41; pre-PR44 Graf 11760 at t=47)",orbit search sweep s: cap1000 C26 D16 second factor cyclic,no design found with N<7840
+spherical t-design on S^3,t=43,"8976 (PR44 N1*, strength 43; pre-PR44 Graf 11760 at t=47)",orbit search sweep k: cap1500 C24 D16 second factor cyclic,found N=8932 with D11 x C7 (target was N<8976)
+spherical t-design on S^3,t=43,"8976 (PR44 N1*, strength 43; pre-PR44 Graf 11760 at t=47)",orbit search sweep q: cap1500 C24 D16 second factor cyclic,found N=8624 with D11 x C7 (target was N<8932)
+spherical t-design on S^3,t=43,"8976 (PR44 N1*, strength 43; pre-PR44 Graf 11760 at t=47)",orbit search sweep s: cap1000 C26 D16 second factor cyclic,no design found with N<8624
+spherical t-design on S^3,t=45,"10944 (PR44 N1*, strength 45; pre-PR44 Graf 11760 at t=47)",orbit search sweep k: cap1500 C24 D16 second factor cyclic,found N=10560 with D8 x C11 (target was N<10944)
+spherical t-design on S^3,t=45,"10944 (PR44 N1*, strength 45; pre-PR44 Graf 11760 at t=47)",orbit search sweep q: cap1500 C24 D16 second factor cyclic,found N=10368 with D8 x C24 / Z2 (target was N<10560)
+spherical t-design on S^3,t=45,"10944 (PR44 N1*, strength 45; pre-PR44 Graf 11760 at t=47)",orbit search sweep s: cap1000 C26 D16 second factor cyclic,no design found with N<10368
+spherical t-design on S^3,t=47,"11520 (PR44, strength 47; pre-PR44 Graf 11760)",orbit search sweep c: cap1500 C12 D10,no design found with N<11520
+spherical t-design on S^3,t=47,"11520 (PR44, strength 47; pre-PR44 Graf 11760)",orbit search sweep k: cap1500 C24 D16 second factor cyclic,found N=11424 with D8 x C12 (same-size tie also seen at D12 x C8; target was N<11520)
+spherical t-design on S^3,t=47,"11520 (PR44, strength 47; pre-PR44 Graf 11760)",orbit search sweep q: cap1500 C24 D16 second factor cyclic,"found N=11328 with certified group D8 x C12 (29 x 192 + 1 x 96 orbits; same-size tie also seen at D12 x C8; D8 x C12 selected and certified for separation; target was N<11424)"
+spherical t-design on S^3,t=47,"11520 (PR44, strength 47; pre-PR44 Graf 11760)",orbit search sweep s: cap1000 C26 D16 second factor cyclic,no design found with N<11328
+spherical t-design on S^3,t=13,"308 (Womersley 2017; Graf 2013/2016; Elzenaar-Waldron 2025; PR44)",final certified status,NEW CERTIFIED SIZE N=288 (D4 x C12 / Z2; 3 x 48)
+spherical t-design on S^3,t=15,"336 (Graf 2013/2016, strength 15)",final certified status,NULL: live record not improved
+spherical t-design on S^3,t=17,"600 (PR44, strength 17; pre-PR44 Graf 624)",final certified status,"TIE ONLY: N=600 found independently, PR44 has priority"
+spherical t-design on S^3,t=19,"720 (Graf 2013/2016, strength 19)",final certified status,NULL: live record not improved
+spherical t-design on S^3,t=21,"1176 (PR44, strength 21; pre-PR44 Womersley 1184)",final certified status,NEW CERTIFIED SIZE N=1152 (D4 x C12 / Z2; 12 x 48)
+spherical t-design on S^3,t=23,"1344 (Graf 2013/2016, strength 23)",final certified status,NULL: live record not improved
+spherical t-design on S^3,t=25,"1932 (PR44, strength 25; pre-PR44 Womersley 1954)",final certified status,NEW CERTIFIED SIZE N=1904 (D7 x C8 / Z2; 17 x 56)
+spherical t-design on S^3,t=27,"2310 (PR44, strength 27; pre-PR44 Graf 2352)",final certified status,NEW CERTIFIED SIZE N=2240 (D7 x C5; 16 x 70)
+spherical t-design on S^3,t=29,"2520 (Graf 2013/2016, strength 29)",final certified status,NULL: live record not improved
+spherical t-design on S^3,t=31,"3456 (PR44, strength 31; pre-PR44 Graf 3552)",final certified status,NEW CERTIFIED SIZE N=3360 (D8 x C5; 21 x 80)
+spherical t-design on S^3,t=33,"4416 (PR44 N1*, strength 33; pre-PR44 Graf 5040 at t=35)",final certified status,NEW CERTIFIED SIZE N=4248 (D2 x C9; 59 x 36)
+spherical t-design on S^3,t=35,"4968 (PR44, strength 35; pre-PR44 Graf 5040)",final certified status,NEW CERTIFIED SIZE N=4752 (D9 x C12 / Z2; 22 x 108)
+spherical t-design on S^3,t=37,"6000 (PR44 N1*, strength 37; pre-PR44 Graf 6600 at t=39)",final certified status,NEW CERTIFIED SIZE N=5880 (D7 x C20 / Z2; 21 x 140)
+spherical t-design on S^3,t=39,"6600 (Graf 2013/2016, strength 39)",final certified status,NULL: live record not improved
+spherical t-design on S^3,t=41,"7920 (PR44 N1*, strength 41; pre-PR44 Graf 11760 at t=47)",final certified status,NEW CERTIFIED SIZE N=7840 (D7 x C20 / Z2; 28 x 140)
+spherical t-design on S^3,t=43,"8976 (PR44 N1*, strength 43; pre-PR44 Graf 11760 at t=47)",final certified status,NEW CERTIFIED SIZE N=8624 (D11 x C7; 28 x 154)
+spherical t-design on S^3,t=45,"10944 (PR44 N1*, strength 45; pre-PR44 Graf 11760 at t=47)",final certified status,NEW CERTIFIED SIZE N=10368 (D8 x C24 / Z2; 27 x 192)
+spherical t-design on S^3,t=47,"11520 (PR44, strength 47; pre-PR44 Graf 11760)",final certified status,NEW CERTIFIED SIZE N=11328 (D8 x C12; 29 x 192 + 1 x 96)

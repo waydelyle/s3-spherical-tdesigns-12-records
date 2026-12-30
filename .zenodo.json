@@ -1,0 +1,29 @@
+{
+  "title": "Twelve 384-Bit Krawczyk-Certified Equal-Weight Spherical t-Designs on S^3 (t = 13 to 47) and Equivalent SO(3) Chebyshev Designs",
+  "upload_type": "dataset",
+  "description": "Twelve 384-bit Arb Krawczyk-certified equal-weight antipodal spherical t-designs on the unit 3-sphere S^3 at odd strengths t = 13, 21, 25, 27, 31, 33, 35, 37, 41, 43, 45, 47, equivalently equal-weight Chebyshev-type L-designs on SO(3) at degrees L = 6, 10, 12, 13, 15, 16, 17, 18, 20, 21, 22, 23. All twelve designs strictly reduce the smallest known equal-weight cardinalities compared with published tables (Womersley 2017; Graf 2013/2016; Elzenaar and Waldron 2025) and open GitHub PR #44 of Foundation-0/quotient-lp-bounds, led by the t = 13, N = 288 (SO(3) L = 6, M = 144) twisted-fiber lift of McLaren's 24-point improved snub cube breaking the four-source N = 308 plateau. Includes uniform JSON certificates with 75-digit replayable box centers and 60-digit explicit points, standalone 384-bit Krawczyk and 220-bit fixed-point moment verifiers, hostile negative controls, search ledger, manuscript, and SHA256SUMS manifest.",
+  "creators": [
+    {
+      "name": "Lyle, Wayde",
+      "affiliation": "Independent (Isle of Man)",
+      "orcid": "0009-0002-3379-4540"
+    }
+  ],
+  "license": "MIT",
+  "version": "v1.0.0",
+  "keywords": [
+    "spherical t-designs",
+    "S^3",
+    "SO(3) quadrature",
+    "Krawczyk interval verification",
+    "computer-assisted proof",
+    "binary polyhedral groups"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25771101",
+      "relation": "isSupplementTo",
+      "resource_type": "dataset"
+    }
+  ]
+}
