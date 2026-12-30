@@ -29,7 +29,9 @@ regular 7-equation system in 8 real unknowns z = (y0, y1, y2, y3, c1, s1, c2, s2
 coordinate (exact 0-based index recorded in fixed_coords) yields a nonsingular 7x7 Krawczyk proof.
 """
 import json
+import math
 import random
+import re
 import sys
 import time
 from flint import arb, arb_mat, ctx, fmpq
@@ -40,6 +42,8 @@ CENTER_DIGITS = 75
 POINT_DIGITS = 60
 ctx.prec = PREC_BITS
 
+_DECIMAL_RE = re.compile(r"^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$")
+
 n = 6
 spec = dict(L="D4", R="C12", m=2, chiL=[0, 1], chiR=[1, 0])
 H = arb(1) / 2
@@ -47,6 +51,36 @@ g1 = (H, H, H, H)
 g2 = C.qmul(g1, g1)
 D4 = C.factor("D4")
 O = [C.qmul(h, l) for h in ((arb(1), arb(0), arb(0), arb(0)), g1, g2) for l, _, _ in D4]
+
+
+def _require(cond, msg):
+    if not cond:
+        raise ValueError(msg)
+
+
+def _require_finite_float(val, name, *, min_value=None, max_value=None, strict_min=False, strict_max=False):
+    _require(not isinstance(val, bool) and isinstance(val, (int, float)), "%s must be a finite number" % name)
+    fval = float(val)
+    _require(math.isfinite(fval), "%s must be finite" % name)
+    if min_value is not None:
+        _require(fval > min_value if strict_min else fval >= min_value, "%s out of lower bound" % name)
+    if max_value is not None:
+        _require(fval < max_value if strict_max else fval <= max_value, "%s out of upper bound" % name)
+    return fval
+
+
+def _require_finite_arb(val, name):
+    _require(isinstance(val, arb) and val.is_finite(), "%s must be a finite Arb ball" % name)
+    return val
+
+
+def _mat_is_finite(M):
+    return all(M[i, j].is_finite() for i in range(M.nrows()) for j in range(M.ncols()))
+
+
+def _require_finite_mat(M, name):
+    _require(_mat_is_finite(M), "%s contains non-finite Arb entries" % name)
+    return M
 
 
 def _mat3_mul(A, B):
@@ -85,32 +119,39 @@ def verify_octahedral_coset_closure():
         d4_mats.append(cur)
         d4_mats.append(_mat3_mul(cur, F_i))
         cur = _mat3_mul(cur, R_k)
-    assert len(set(d4_mats)) == 8
-    assert all(_mat3_det(M) == 1 and abs(M[2][2]) == 1 for M in d4_mats)
+    _require(len(set(d4_mats)) == 8, "D4 exact rotation matrix set must have size 8")
+    _require(
+        all(_mat3_det(M) == 1 and abs(M[2][2]) == 1 for M in d4_mats),
+        "D4 matrices must have det=+1 and preserve the unoriented k axis",
+    )
 
     # Check g^3 = I3 and cosets g^a * D4 are pairwise disjoint of size 8
     G2 = _mat3_mul(G_cyc, G_cyc)
-    assert _mat3_mul(G2, G_cyc) == I3
+    _require(_mat3_mul(G2, G_cyc) == I3, "cyclic axis generator g must satisfy g^3 = I3")
     o_mats = [_mat3_mul(P, M) for P in (I3, G_cyc, G2) for M in d4_mats]
     o_set = set(o_mats)
-    assert len(o_mats) == 24 and len(o_set) == 24
+    _require(len(o_mats) == 24 and len(o_set) == 24, "octahedral coset partition must yield 24 distinct matrices")
 
     # Exact closure under integer matrix multiplication (finite group axiom)
     for A in o_set:
-        assert _mat3_det(A) == 1
+        _require(_mat3_det(A) == 1, "octahedral matrix must have determinant +1")
         for B in o_set:
-            assert _mat3_mul(A, B) in o_set
+            _require(_mat3_mul(A, B) in o_set, "octahedral matrix set failed closure under multiplication")
 
     # Verify each Arb quaternion q in O induces the exact integer matrix via v -> q v conj(q)
+    _require(len(O) == len(o_mats), "Arb quaternion list O length mismatch")
     for q, M_int in zip(O, o_mats):
         qc = (q[0], -q[1], -q[2], -q[3])
         for col in range(3):
             e = [arb(0)] * 4
             e[col + 1] = arb(1)
             img = C.qmul(C.qmul(q, tuple(e)), qc)
-            assert img[0].contains(0)
+            _require(img[0].is_finite() and img[0].contains(0), "conjugation real part failed to contain 0")
             for row in range(3):
-                assert img[row + 1].contains(M_int[row][col])
+                _require(
+                    img[row + 1].is_finite() and img[row + 1].contains(M_int[row][col]),
+                    "quaternion conjugation failed to enclose exact integer rotation entry",
+                )
     return True
 
 
@@ -123,23 +164,33 @@ def chi(q, k):
 
 
 def integer(v):
+    _require_finite_arb(v, "character integer enclosure")
     z = v.unique_fmpz()
-    assert z is not None and v.rad() < 1e-30
+    _require(
+        z is not None and v.rad().is_finite() and bool(v.rad() < arb("1e-30")),
+        "Arb ball did not enclose a unique integer within 1e-30 radius",
+    )
     return int(z)
 
 
 def main(out=None, corrupt=0.0):
     t0 = time.time()
-    assert verify_octahedral_coset_closure() and len(O) == 24
+    _require(out is None or (isinstance(out, str) and len(out) > 0), "out path must be None or non-empty string")
+    corrupt = _require_finite_float(corrupt, "corrupt")
+    _require(verify_octahedral_coset_closure() and len(O) == 24, "octahedral coset closure check failed")
 
     els = C.build(spec)
+    _require(len(els) == 48, "Gamma order must equal 48")
     e = C.dims(els, n)
-    assert e[1:] == [0, 1, 0, 2, 1, 4]
+    _require(e[1:] == [0, 1, 0, 2, 1, 4], "Gamma invariant dimensions mismatch: %r" % (e,))
     eO = [integer(sum((chi(q, k) for q in O), arb(0)) / 24) for k in range(n + 1)]
-    assert eO == [1, 0, 0, 0, 1, 0, 1], eO
+    _require(eO == [1, 0, 0, 0, 1, 0, 1], "O invariant dimensions mismatch: %r" % (eO,))
     eD = [integer(sum((chi(l, k) for l, _, _ in D4), arb(0)) / 8) for k in range(n + 1)]
     eS = [integer(sum(((-1) ** f * chi(l, k) for l, _, f in D4), arb(0)) / 8) for k in range(n + 1)]
-    assert [eD[k] + (2 * eS[k] if k >= 6 else 0) for k in range(n + 1)] == e, (eD, eS)
+    _require(
+        [eD[k] + (2 * eS[k] if k >= 6 else 0) for k in range(n + 1)] == e,
+        "weight decomposition mismatch: eD=%r eS=%r" % (eD, eS),
+    )
 
     mats = [C.matrix(l, r) for l, r in els]
     # Right rotation by angle pi/6 multiplies weight m = +-6 by e^{+-i pi} = -1 and weight 0 by +1
@@ -165,7 +216,8 @@ def main(out=None, corrupt=0.0):
                 return (a - b) / 2, [(u - v) / 2 for u, v in zip(ga, gb)]
 
             M = arb_mat([[h(i, z)[0] for z in (p, q)] for i in range(2)])
-            if not M.det().contains(0):
+            det = M.det()
+            if det.is_finite() and not det.contains(0):
                 return h
 
     h6 = pick()
@@ -179,7 +231,8 @@ def main(out=None, corrupt=0.0):
         while True:
             p = C.ratpole(rng)
             rw = rows(Ms, p)
-            if not C.zonal(rw, p, k)[0].contains(0):
+            val = C.zonal(rw, p, k)[0]
+            if val.is_finite() and not val.contains(0):
                 return lambda x: C.zonal(rw, x, k)
 
     f4, f6 = pick0(4), pick0(6)
@@ -234,48 +287,95 @@ def main(out=None, corrupt=0.0):
         for a, b in ((0, 4), (4, 6), (6, 8)):
             r = sum((c * c for c in z[a:b]), arb(0)).sqrt()
             z[a:b] = [(c / r).mid() for c in z[a:b]]
+        nr = float("inf")
         for _ in range(90):
             F, J = system(z)
             F, J = C.mid(F), C.mid(J)
+            if not (_mat_is_finite(F) and _mat_is_finite(J)):
+                nr = float("inf")
+                break
             nr = max(abs(float(F[i, 0])) for i in range(7))
-            if nr < 1e-90 or nr > 1e3:
+            if not math.isfinite(nr) or nr < 1e-90 or nr > 1e3:
                 break
             S = J * J.transpose()
             for i in range(7):
                 S[i, i] += arb(min(nr, 1.0)) * arb("1e-2")
             st = J.transpose() * S.solve(F)
+            if not _mat_is_finite(st):
+                nr = float("inf")
+                break
             mx_st = max(abs(float(st[i, 0])) for i in range(8))
+            if not math.isfinite(mx_st):
+                nr = float("inf")
+                break
             sc = arb(min(1.0, 0.3 / mx_st)) if mx_st else arb(1)
             z = [(z[i] - sc * st[i, 0]).mid() for i in range(8)]
-        if nr < 1e-90:
+        if math.isfinite(nr) and nr < 1e-90:
             if corrupt:
                 z[0] += arb(corrupt)
             # Round to 75-digit decimal centers and certify directly at those exact serialized centers
+            for idx_z, c in enumerate(z):
+                _require_finite_arb(c, "refined center z[%d]" % idx_z)
             centers_str = [c.str(CENTER_DIGITS, radius=False) for c in z]
-            z_dec = [arb(s_c) for s_c in centers_str]
+            for idx_z, s_c in enumerate(centers_str):
+                _require(_DECIMAL_RE.fullmatch(s_c) is not None, "non-decimal center string z[%d]" % idx_z)
+            z_dec = [_require_finite_arb(arb(s_c), "z_dec[%d]" % idx_z) for idx_z, s_c in enumerate(centers_str)]
 
             F, J = system(z_dec)
+            _require_finite_mat(F, "F at z_dec")
+            _require_finite_mat(J, "J at z_dec")
             fix = None
             for fx in range(8):
                 piv = [i for i in range(8) if i != fx]
                 Js = C.mid(arb_mat([[J[i, j] for j in piv] for i in range(7)]))
-                d = abs(float(Js.det().mid()))
-                if fix is None or d > fix[0]:
+                if not _mat_is_finite(Js):
+                    continue
+                det_js = Js.det()
+                if not det_js.is_finite():
+                    continue
+                d = abs(float(det_js.mid()))
+                if math.isfinite(d) and (fix is None or d > fix[0]):
                     fix = (d, fx, piv, Js)
+            _require(fix is not None and fix[0] > 0.0, "no nonsingular 7x7 Jacobian minor found")
             _, fx, piv, Js = fix
+            js_det = Js.det()
+            _require(js_det.is_finite() and not js_det.contains(0), "selected Js is singular")
             Y = C.mid(Js.inv())
+            _require_finite_mat(Y, "preconditioner Y")
             R = arb(2) ** (-200)
             box = [z_dec[i] if i == fx else z_dec[i] + arb(0, R) for i in range(8)]
             _, Jb = system(box)
-            Q = Y * arb_mat([[Jb[i, j] for j in piv] for i in range(7)])
-            contr = max(
-                sum((abs((1 if i == j else 0) - Q[i, j]).upper() for j in range(7)), arb(0))
-                for i in range(7)
-            )
-            yf = Y * F
-            res = max(abs(yf[i, 0]).upper() for i in range(7))
-            rel_rad = (res + contr * R) / R
-            ok = bool(res + contr * R < R) and bool(contr < 1)
+            Jb_piv = arb_mat([[Jb[i, j] for j in piv] for i in range(7)])
+            if _mat_is_finite(Jb_piv):
+                Q = Y * Jb_piv
+                contr = max(
+                    sum((abs((1 if i == j else 0) - Q[i, j]).upper() for j in range(7)), arb(0))
+                    for i in range(7)
+                )
+                yf = Y * F
+                res = max(abs(yf[i, 0]).upper() for i in range(7))
+                rel_rad = (res + contr * R) / R
+                ok = (
+                    _mat_is_finite(Q)
+                    and _mat_is_finite(yf)
+                    and contr.is_finite()
+                    and contr.upper().is_finite()
+                    and res.is_finite()
+                    and res.upper().is_finite()
+                    and rel_rad.is_finite()
+                    and rel_rad.upper().is_finite()
+                    and bool(contr >= 0)
+                    and bool(contr < 1)
+                    and bool(res >= 0)
+                    and bool(res + contr * R < R)
+                    and bool(rel_rad >= 0)
+                    and bool(rel_rad < 1)
+                )
+            else:
+                contr = arb("inf")
+                res = arb("inf")
+                rel_rad = arb("inf")
+                ok = False
 
             y = box[:4]
             reps = []
@@ -301,12 +401,17 @@ def main(out=None, corrupt=0.0):
                     if b == 48 * a:
                         continue
                     d = abs(sum((reps[a][i] * q[i] for i in range(4)), arb(0)))
-                    sep &= bool(d < 1 - arb("1e-6"))
-                    if d.mid() > mx.mid():
+                    if not d.is_finite() or not bool(d < 1 - arb("1e-6")):
+                        sep = False
+                    elif d.mid() > mx.mid():
                         mx = d
             if not corrupt and (not ok or not sep):
                 continue
-            min_chord = (arb(2) - arb(2) * mx).sqrt()
+            if mx.is_finite() and bool(mx < 1):
+                min_chord = (arb(2) - arb(2) * mx).sqrt()
+            else:
+                min_chord = arb(0)
+                sep = False
 
             # Compute exact serialized points from z_dec
             y_dec = z_dec[:4]
@@ -326,6 +431,11 @@ def main(out=None, corrupt=0.0):
                 for x in reps_dec
                 for g in mats
             ]
+
+            contr_f = float(contr.upper()) if contr.is_finite() and contr.upper().is_finite() else float("inf")
+            rel_rad_f = float(rel_rad.upper()) if rel_rad.is_finite() and rel_rad.upper().is_finite() else float("inf")
+            mx_f = float(mx.mid()) if mx.is_finite() else float("inf")
+            min_chord_f = round(float(min_chord.mid()), 10) if min_chord.is_finite() else 0.0
 
             rep = dict(
                 t=13,
@@ -351,32 +461,60 @@ def main(out=None, corrupt=0.0):
                 octahedral_closure="exact_algebraic_coset_partition_of_signed_permutation_group_O",
                 precision_bits=PREC_BITS,
                 box_radius="2^-200",
-                contraction=float(contr.upper()),
+                contraction=contr_f,
                 preconditioned_residual=res.str(5),
-                krawczyk_relative_radius=float(rel_rad.upper()),
+                krawczyk_relative_radius=rel_rad_f,
                 krawczyk_pass=ok,
                 distinct_pass=sep,
-                max_abs_inner_product=float(mx.mid()),
-                min_chord_distance=round(float(min_chord.mid()), 10),
+                max_abs_inner_product=mx_f,
+                min_chord_distance=min_chord_f,
                 seconds=round(time.time() - t0, 1),
                 centers=centers_str,
             )
             print({k: v for k, v in rep.items() if k not in ("centers", "basis_convention")})
-            print("RESULT:", "CERTIFIED t=13 N=288" if ok and sep else "REJECTED")
-            if out and ok and sep:
+            if not (ok and sep):
+                print("RESULT: REJECTED")
+                return 1
+
+            # Strict validation of all exported bounds and counts before certification
+            _require_finite_float(rep["contraction"], "contraction", min_value=0.0, max_value=1.0, strict_max=True)
+            _require_finite_float(
+                rep["krawczyk_relative_radius"], "krawczyk_relative_radius", min_value=0.0, max_value=1.0, strict_max=True
+            )
+            _require_finite_float(
+                rep["max_abs_inner_product"], "max_abs_inner_product", min_value=0.0, max_value=1.0, strict_max=True
+            )
+            _require_finite_float(
+                rep["min_chord_distance"], "min_chord_distance", min_value=0.0, max_value=2.0, strict_min=True
+            )
+            _require_finite_float(rep["seconds"], "seconds", min_value=0.0)
+            _require(len(rep["centers"]) == 8 and rep["fixed_coords"] == [fx] and 0 <= fx < 8, "center/fixed_coords mismatch")
+
+            print("RESULT: CERTIFIED t=13 N=288")
+            if out:
                 rep["points_mod_sign"] = [[c.mid().str(POINT_DIGITS, radius=False) for c in p] for p in pts_dec]
-                assert len(rep["points_mod_sign"]) == 144
-                with open(out, "w") as fo:
-                    json.dump(rep, fo)
-            return 0 if ok and sep else 1
+                _require(len(rep["points_mod_sign"]) == 144, "expected 144 points modulo sign")
+                for idx_p, pt in enumerate(rep["points_mod_sign"]):
+                    _require(len(pt) == 4, "expanded point %d does not have 4 coordinates" % idx_p)
+                    for j, s_p in enumerate(pt):
+                        _require(_DECIMAL_RE.fullmatch(s_p) is not None, "non-decimal exported point coord [%d][%d]" % (idx_p, j))
+                with open(out, "w", encoding="utf-8") as fo:
+                    json.dump(rep, fo, allow_nan=False)
+            return 0
     print("no solution")
     return 1
+
+
+def _parse_cli_corrupt(raw):
+    val = float(raw)
+    _require(math.isfinite(val), "corrupt CLI argument must be finite")
+    return val
 
 
 if __name__ == "__main__":
     sys.exit(
         main(
             sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] != "-" else None,
-            float(sys.argv[2]) if len(sys.argv) > 2 else 0.0,
+            _parse_cli_corrupt(sys.argv[2]) if len(sys.argv) > 2 else 0.0,
         )
     )
